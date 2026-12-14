@@ -61,6 +61,10 @@ export async function generateMetadata({
     alternates: {
       canonical: postUrl,
     },
+    robots: {
+      index: false,
+      follow: false,
+    },
     openGraph: {
       url: postUrl,
       type: "article",

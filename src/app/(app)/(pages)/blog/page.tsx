@@ -19,6 +19,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/blog",
   },
+  robots: {
+    index: false,
+    follow: false,
+  },
   openGraph: {
     url: "/blog",
     type: "website",

@@ -20,6 +20,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
+  robots: {
+    index: true,
+    follow: true,
+  },
   openGraph: {
     ...SITE_OPEN_GRAPH,
   },
