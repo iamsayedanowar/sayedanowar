@@ -26,7 +26,7 @@ export const SITE_OPEN_GRAPH = {
 
 export const LICENSE = {
   name: "MIT License",
-  url: "https://github.com/iamsayedanowar/Sayed-Anowar/blob/main/LICENSE",
+  url: "https://github.com/iamsayedanowar/sayedanowar/blob/main/LICENSE",
 };
 
 export const META_THEME_COLORS = {
@@ -54,7 +54,7 @@ export const GITHUB_USERNAME = SOCIAL.github.handle;
 export const WAKATIME_USER_ID = "340c0214-0a13-49bc-b6de-df2eaf3f478e";
 export const WAKATIME_PROFILE_URL = `https://wakatime.com/@${WAKATIME_USER_ID}`;
 export const SOURCE_CODE_GITHUB_URL =
-  "https://github.com/iamsayedanowar/Sayed-Anowar";
+  "https://github.com/iamsayedanowar/sayedanowar";
 
 export const BLOG_KEYWORDS = [
   "Sayed Anowar Blog",

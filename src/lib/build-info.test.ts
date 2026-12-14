@@ -30,7 +30,7 @@ describe("build-info", () => {
     expect(buildInfo.environment).toBe("production");
     expect(buildInfo.commitShortSha).toBe("abcdef1");
     expect(buildInfo.commitUrl).toBe(
-      "https://github.com/iamsayedanowar/Sayed-Anowar/commit/abcdef1234567",
+      "https://github.com/iamsayedanowar/sayedanowar/commit/abcdef1234567",
     );
   });
 });
