@@ -55,3 +55,17 @@ export const WAKATIME_USER_ID = "340c0214-0a13-49bc-b6de-df2eaf3f478e";
 export const WAKATIME_PROFILE_URL = `https://wakatime.com/@${WAKATIME_USER_ID}`;
 export const SOURCE_CODE_GITHUB_URL =
   "https://github.com/iamsayedanowar/Sayed-Anowar";
+
+export const BLOG_KEYWORDS = [
+  "Sayed Anowar Blog",
+  "Blog",
+  "Web Development",
+  "Full-stack Development",
+  "Software Engineering",
+  "React",
+  "Next.js",
+  "TypeScript",
+  "JavaScript",
+  "Web Performance",
+  "Tech Articles",
+];

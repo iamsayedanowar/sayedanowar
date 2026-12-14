@@ -79,5 +79,21 @@ describe("document loaders", () => {
         "missing-desc.mdx",
       ),
     ).toThrow(/missing-desc\.mdx.*description/);
+
+    expect(() =>
+      parseFrontmatter(
+        `---\ntitle: "Test"\ndescription: "Desc"\nkeywords: "not-an-array"\ncreatedAt: 2026-11-29\nupdatedAt: 2026-11-29\n---\nBody`,
+        "bad-keywords.mdx",
+      ),
+    ).toThrow(/bad-keywords\.mdx.*keywords/);
+  });
+
+  it("parses optional custom keywords from frontmatter", () => {
+    const { metadata } = parseFrontmatter(
+      `---\ntitle: "Test"\ndescription: "Desc"\nkeywords:\n  - Next.js\n  - TypeScript\ncreatedAt: 2026-11-29\nupdatedAt: 2026-11-29\n---\nBody`,
+      "with-keywords.mdx",
+    );
+
+    expect(metadata.keywords).toEqual(["Next.js", "TypeScript"]);
   });
 });

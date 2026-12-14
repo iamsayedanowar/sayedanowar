@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getTableOfContents } from "fumadocs-core/content/toc";
 import { ArrowLeftIcon, ArrowRightIcon } from "lucide-react";
 
-import { X_HANDLE } from "@/config/site";
+import { BLOG_KEYWORDS, X_HANDLE } from "@/config/site";
 import { Button } from "@/components/ui/button";
 import { Kbd } from "@/components/ui/kbd";
 import {
@@ -50,7 +50,8 @@ export async function generateMetadata({
     return notFound();
   }
 
-  const { title, description, image, createdAt, updatedAt } = doc.metadata;
+  const { title, description, image, keywords, createdAt, updatedAt } =
+    doc.metadata;
 
   const postUrl = `/blog/${doc.slug}`;
   const ogImage = image || USER.ogImage;
@@ -58,6 +59,7 @@ export async function generateMetadata({
   return {
     title,
     description,
+    keywords: keywords?.length ? keywords : BLOG_KEYWORDS,
     alternates: {
       canonical: postUrl,
     },

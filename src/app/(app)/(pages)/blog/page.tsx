@@ -1,7 +1,7 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 
-import { X_HANDLE } from "@/config/site";
+import { BLOG_KEYWORDS, X_HANDLE } from "@/config/site";
 import {
   PageHeading,
   PageHeadingTagline,
@@ -16,6 +16,7 @@ import { USER } from "@/features/portfolio/data/user";
 export const metadata: Metadata = {
   title: `Blog - ${USER.displayName}`,
   description: "Stories, milestones, and things I learn along the way.",
+  keywords: BLOG_KEYWORDS,
   alternates: {
     canonical: "/blog",
   },

@@ -34,6 +34,16 @@ export function parseFrontmatter(fileContent: string, filePath = "<unknown>") {
   if (!isValidDateValue(data.updatedAt)) {
     throw new Error(`Invalid frontmatter in ${filePath}: invalid "updatedAt"`);
   }
+  if (data.keywords !== undefined) {
+    if (
+      !Array.isArray(data.keywords) ||
+      data.keywords.some(
+        (keyword) => typeof keyword !== "string" || !keyword.trim(),
+      )
+    ) {
+      throw new Error(`Invalid frontmatter in ${filePath}: invalid "keywords"`);
+    }
+  }
 
   return {
     metadata: data as DocMetadata,

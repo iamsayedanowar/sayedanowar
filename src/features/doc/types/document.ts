@@ -22,6 +22,10 @@ export type DocMetadata = {
    */
   pinned?: boolean;
   /**
+   * Custom SEO keywords for the post.
+   */
+  keywords?: string[];
+  /**
    * Post creation date as an ISO date string (e.g. YYYY-MM-DD). Used for sorting.
    */
   createdAt: string;
