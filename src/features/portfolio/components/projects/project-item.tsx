@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react";
 import {
   CollapsibleContent,
@@ -14,6 +15,7 @@ import {
   Collapsible,
   CollapsibleChevronsUpDownIcon,
 } from "@/components/collapsible-animated";
+import { ImageZoom } from "@/components/kibo-ui/image-zoom";
 import { Markdown } from "@/components/markdown";
 
 import type { Project } from "../../types/projects";
@@ -93,6 +95,23 @@ export function ProjectItem({
 
       <CollapsibleContent className="overflow-hidden">
         <div className="space-y-4 border-t border-line p-4">
+          {project.image && (
+            <div className="relative select-none [--image-radius:var(--radius-xl)]">
+              <ImageZoom>
+                <Image
+                  className="aspect-video w-full rounded-(--image-radius) object-cover"
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  width={1280}
+                  height={720}
+                  sizes="(min-width: 768px) 736px, 100vw"
+                  quality={100}
+                />
+              </ImageZoom>
+              <div className="pointer-events-none absolute inset-0 rounded-(--image-radius) inset-ring-1 inset-ring-line" />
+            </div>
+          )}
+
           {project.description && (
             <div className="typeset typeset-description">
               <Markdown>{project.description}</Markdown>

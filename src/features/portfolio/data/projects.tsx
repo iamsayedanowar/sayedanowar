@@ -24,6 +24,7 @@ export const PROJECTS: Project[] = [
       "mapcn",
       "Cloudflare",
     ],
+    image: "/project-ss/MonoWeather.webp",
     description: `Displays real-time weather conditions, 5-day forecasts, air quality metrics, and interactive maps using data from OpenWeatherMap.
 - Current weather conditions and atmospheric overview
 - Interactive map with real-time location tracking
@@ -52,6 +53,7 @@ export const PROJECTS: Project[] = [
       "CSPRNG",
       "Netlify",
     ],
+    image: "/project-ss/PassPlex.webp",
     description: `A cryptographically strong password generator featuring hardware entropy and zero telemetry.
 - Advanced Password Generation and Customization Studio
 - Diceware Passphrase Generator with EFF Wordlist
@@ -80,6 +82,7 @@ export const PROJECTS: Project[] = [
       "OpenRouter",
       "Vercel",
     ],
+    image: "/project-ss/LexaAI.webp",
     description: `It offers a modern, fast, and interactive chat experience, with support for multimodal models, free of charge.
 - Multi-File Attachments with Seamless Document Support
 - Speech Synthesis with Natural-Sounding Voice Output

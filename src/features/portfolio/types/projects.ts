@@ -16,6 +16,8 @@ export type Project = {
   link: string;
   /** Tags/technologies for chips or filtering. */
   skills: string[];
+  /** Optional preview image path shown above the description. */
+  image?: string;
   /** Optional rich description; Markdown and line breaks supported. */
   description?: string;
   /** Inline SVG icon, framed in a tile; defaults to a box icon. */
