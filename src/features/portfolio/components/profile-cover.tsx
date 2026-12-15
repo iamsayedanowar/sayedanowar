@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 
+import { Mascot } from "@/components/mascot";
 import { DotGridSpotlight } from "@/registry/components/dot-grid-spotlight";
 import { cn } from "@/lib/utils";
 
@@ -21,7 +22,7 @@ export function ProfileCover() {
   const isDark = resolvedTheme
     ? resolvedTheme === "dark"
     : typeof document !== "undefined" &&
-      document.documentElement.classList.contains("dark");
+    document.documentElement.classList.contains("dark");
   const theme = isDark ? "dark" : "light";
 
   return (
@@ -41,6 +42,15 @@ export function ProfileCover() {
           spotlightOnly
           dotColor={DOT_COLOR[theme]?.default}
           activeDotColor={DOT_COLOR[theme]?.active}
+        />
+      </div>
+
+      <div className="absolute right-2 bottom-px z-10">
+        <Mascot
+          directions="/mascots/directions.png"
+          reactions="/mascots/reactions.png"
+          label="CRT mascot"
+          size={96}
         />
       </div>
     </div>
