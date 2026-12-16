@@ -30,6 +30,8 @@ export const PROJECTS: Project[] = [
 - Interactive map with real-time location tracking
 - Five-day forecast with three-hour intervals
 - Air quality data covering eight major pollutants
+
+[Visit](https://mono-weather.pages.dev)
 `,
     icon: <CloudLightning />,
     isExpanded: true,
@@ -59,6 +61,8 @@ export const PROJECTS: Project[] = [
 - Diceware Passphrase Generator with EFF Wordlist
 - Batch Password Generation with Bulk Export
 - Offline Password Strength and Security Auditor
+
+[Visit](https://passplex.netlify.app)
 `,
     icon: <KeyRound />,
     isExpanded: false,
