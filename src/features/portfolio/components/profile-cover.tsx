@@ -49,7 +49,7 @@ export function ProfileCover() {
         <Mascot
           directions="/mascots/directions.png"
           reactions="/mascots/reactions.png"
-          label="CRT mascot"
+          label="Robot mascot"
           size={96}
         />
       </div>
