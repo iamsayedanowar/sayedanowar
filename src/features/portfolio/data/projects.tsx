@@ -86,7 +86,7 @@ export const PROJECTS: Project[] = [
       "OpenRouter",
       "Vercel",
     ],
-    image: "/project-ss/LexaAI.webp",
+    image: "/project-ss/LexaAI.png",
     description: `It offers a modern, fast, and interactive chat experience, with support for multimodal models, free of charge.
 - Multi-File Attachments with Seamless Document Support
 - Speech Synthesis with Natural-Sounding Voice Output
