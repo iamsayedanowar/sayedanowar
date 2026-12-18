@@ -290,12 +290,6 @@ export const TECH_STACK: TechStack[] = [
     categories: ["Editors & IDEs"],
   },
   {
-    key: "webstorm",
-    title: "WebStorm",
-    icon: <TechStackIcon src="/icons/webstorm.svg" />,
-    categories: ["Editors & IDEs"],
-  },
-  {
     key: "zed",
     title: "Zed",
     icon: <TechStackIcon src="/icons/zed.svg" />,
@@ -305,12 +299,6 @@ export const TECH_STACK: TechStack[] = [
     key: "antigravity",
     title: "Antigravity",
     icon: <TechStackIcon src="/icons/antigravity.svg" />,
-    categories: ["Editors & IDEs"],
-  },
-  {
-    key: "fleet",
-    title: "Fleet",
-    icon: <TechStackIcon src="/icons/fleet.svg" />,
     categories: ["Editors & IDEs"],
   },
   {
