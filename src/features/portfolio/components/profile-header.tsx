@@ -1,3 +1,4 @@
+import { ImageZoom } from "@/components/kibo-ui/image-zoom";
 import { USER } from "@/features/portfolio/data/user";
 
 import { ProfileTaglines } from "./profile-taglines";
@@ -9,11 +10,18 @@ export function ProfileHeader() {
       <div className="shrink-0 border-r border-line">
         <div className="-mx-px my-0 flex outline-none">
           <div className="relative z-10 size-30 rounded-full min-[24rem]:size-32 sm:size-40">
-            <img
-              className="size-full rounded-[inherit] object-cover select-none"
-              src={USER.avatar}
-              alt={USER.displayName}
-            />
+            <ImageZoom
+              className="size-full rounded-[inherit] **:data-rmiz:size-full **:data-rmiz-content:size-full"
+              backdropClassName="overscroll-contain **:data-rmiz-modal-img:rounded-full"
+              zoomMargin={24}
+            >
+              <img
+                className="size-full rounded-full object-cover select-none"
+                src={USER.avatar}
+                alt={USER.displayName}
+                fetchPriority="high"
+              />
+            </ImageZoom>
             <div className="pointer-events-none absolute inset-0 rounded-[inherit] inset-ring-1 inset-ring-foreground dark:inset-ring-foreground/20" />
           </div>
         </div>
