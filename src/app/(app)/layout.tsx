@@ -1,5 +1,6 @@
 import dynamic from "next/dynamic";
 
+import { Mascot } from "@/components/mascot";
 import { SiteFooterCad } from "@/components/site-footer-cad";
 import { SiteHeader } from "@/components/site-header";
 
@@ -22,6 +23,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       >
         <div className="h-(--fade-bottom-height) bg-linear-to-b from-transparent to-background mask-linear-[to_top,var(--background)_25%,transparent] backdrop-blur-[1px]" />
         <div className="bg-background pb-[env(safe-area-inset-bottom,0)]" />
+      </div>
+      <div className="fixed bottom-[env(safe-area-inset-bottom,0)] left-4 z-50 lg:bottom-0 xl:left-8">
+        <Mascot
+          directions="/mascots/directions.png"
+          reactions="/mascots/reactions.png"
+          label="Robot mascot"
+          size={96}
+        />
       </div>
       <ScrollToTop />
     </div>
