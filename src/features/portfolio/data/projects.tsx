@@ -92,6 +92,8 @@ export const PROJECTS: Project[] = [
 - Speech Synthesis with Natural-Sounding Voice Output
 - Chat Export with Multiple Download Formats
 - Clean, Responsive UI with Interactive Components
+
+[Visit](https://llexaai.vercel.app)
 `,
     icon: <Bot />,
     isExpanded: false,
