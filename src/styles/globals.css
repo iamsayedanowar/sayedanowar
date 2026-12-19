@@ -328,6 +328,12 @@
   /* Layout */
   --header-height: --spacing(15);
   --fade-bottom-height: --spacing(24);
+
+  /* Custom desktop cursor */
+  --cursor-default:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14.5' height='18.14' viewBox='0 0 14.5 18.14' fill='%23ffffff' stroke='%2309090b' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.75,11.71c.58,0,.88,0,1-.13a.43.43,0,0,0,.13-.39c0-.17-.25-.35-.69-.72L1.77,1.08C1.4.78,1.22.63,1.07.63A.45.45,0,0,0,.72.79c-.1.12-.1.36-.1.83V16.38c0,.58,0,.88.11,1a.44.44,0,0,0,.38.14c.17,0,.36-.25.74-.67L6,12.11A.66.66,0,0,1,6.12,12l.13-.07h.23Z'/%3E%3C/svg%3E")
+      1 1,
+    auto;
 }
 
 .dark {
@@ -419,6 +425,11 @@
 
   /* zinc-950 */
   --selection-foreground: oklch(0.141 0.005 285.823);
+
+  --cursor-default:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14.5' height='18.14' viewBox='0 0 14.5 18.14' fill='%2309090b' stroke='%23ffffff' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12.75,11.71c.58,0,.88,0,1-.13a.43.43,0,0,0,.13-.39c0-.17-.25-.35-.69-.72L1.77,1.08C1.4.78,1.22.63,1.07.63A.45.45,0,0,0,.72.79c-.1.12-.1.36-.1.83V16.38c0,.58,0,.88.11,1a.44.44,0,0,0,.38.14c.17,0,.36-.25.74-.67L6,12.11A.66.66,0,0,1,6.12,12l.13-.07h.23Z'/%3E%3C/svg%3E")
+      1 1,
+    auto;
 }
 
 @layer base {
@@ -436,6 +447,12 @@
 
   html {
     scrollbar-gutter: stable;
+  }
+
+  @media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+    html {
+      cursor: var(--cursor-default);
+    }
   }
 
   body {
@@ -569,4 +586,12 @@
   --typeset-flow: 1em;
 
   font-size: var(--typeset-size);
+}
+
+@layer utilities {
+  @media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
+    .cursor-default {
+      cursor: var(--cursor-default);
+    }
+  }
 }
