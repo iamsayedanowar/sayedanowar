@@ -48,7 +48,7 @@ export function SiteFooterCad() {
   return (
     <footer className="max-w-screen overflow-x-clip px-2 pb-24 lg:pb-2">
       <div className="mx-auto border-x border-x-line group-has-data-[slot=layout-wide]/layout:container md:max-w-3xl">
-        <div className="screen-line-top screen-line-bottom before:z-1">
+        <div className="screen-line-top screen-line-bottom py-px before:z-1">
           <div className="stripe-divider" />
         </div>
 
@@ -218,7 +218,7 @@ export function SiteFooterCad() {
           </dl>
         </div>
 
-        <div className="screen-line-top screen-line-bottom before:z-1">
+        <div className="screen-line-top screen-line-bottom py-px before:z-1">
           <div className="stripe-divider" />
         </div>
 
