@@ -10,10 +10,10 @@ export function Signature({
     <img
       src="/signature/sayed-anowar.svg"
       alt={alt}
-      width={2143}
-      height={734}
+      width={646}
+      height={126}
       className={cn(
-        "h-auto w-36 max-w-full select-none invert dark:invert-0",
+        "h-auto w-36 max-w-full select-none dark:invert",
         className,
       )}
       {...props}
