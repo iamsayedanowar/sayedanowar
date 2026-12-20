@@ -52,7 +52,10 @@ export function Providers({ children }: { children: React.ReactNode }) {
           color="var(--foreground)"
           height="2px"
           delay={500}
-          options={{ showSpinner: false }}
+          options={{
+            showSpinner: false,
+            template: '<div class="bar"></div>',
+          }}
         >
           <ThemeClickSpark>
             <TooltipProvider>{children}</TooltipProvider>
