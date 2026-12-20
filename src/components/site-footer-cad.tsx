@@ -53,7 +53,7 @@ export function SiteFooterCad() {
 
         <div className="relative">
           <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <span className="text-3xl/none font-medium text-muted-foreground">
+            <span className="text-2xl/none font-medium text-muted-foreground">
               {SITE_TITLE}
             </span>
             <span className="text-sm text-muted-foreground">
