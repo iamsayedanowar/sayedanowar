@@ -8,7 +8,6 @@ import { USER } from "@/features/portfolio/data/user";
 // pull in, to keep the manifest out of client bundles.
 import packageJson from "../../package.json";
 import { Signature } from "./signature";
-import { SiteFooterName } from "./site-footer-name";
 
 const BUILT_WITH = [
   "Next.js",
@@ -54,7 +53,9 @@ export function SiteFooterCad() {
 
         <div className="relative">
           <div className="screen-line-bottom flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 px-4 py-3">
-            <SiteFooterName>{SITE_TITLE}</SiteFooterName>
+            <span className="text-3xl/none font-medium text-muted-foreground">
+              {SITE_TITLE}
+            </span>
             <span className="text-sm text-muted-foreground">
               {SITE_SUBTITLE}
             </span>
