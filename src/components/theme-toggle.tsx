@@ -5,8 +5,8 @@ import { useTheme } from "next-themes";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import { META_THEME_COLORS } from "@/config/site";
-import { useClickSound } from "@/hooks/soundcn/use-click-sound";
 import { useMetaColor } from "@/hooks/use-meta-color";
+import { useSoundCue } from "@/components/ui/sound";
 import {
   Tooltip,
   TooltipContent,
@@ -21,12 +21,12 @@ export function ThemeToggle() {
 
   const { setMetaColor } = useMetaColor();
 
-  const [click] = useClickSound();
+  const playSound = useSoundCue();
 
   const switchTheme = () => {
     const next = resolvedTheme === "dark" ? "light" : "dark";
 
-    click();
+    playSound("tap");
     setTheme(next === systemTheme ? "system" : next);
     setMetaColor(
       resolvedTheme === "dark"
