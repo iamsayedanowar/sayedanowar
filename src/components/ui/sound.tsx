@@ -686,19 +686,29 @@ export function useSoundCue() {
 
   return useCallback(
     (sound: SoundName) => {
-      play(patch, { sound });
+      if (!patch.ready) return;
+      patch.play(sound, {
+        detune: jitter(JITTER[sound]),
+        velocity: 0.9 + Math.random() * 0.1,
+      });
     },
     [patch],
   );
 }
 
-export function SoundEffects({ children }: { children: React.ReactNode }) {
+export function SoundEffects({
+  children,
+  global = false,
+}: {
+  children: React.ReactNode;
+  global?: boolean;
+}) {
   const muted = useSoundMuted();
   const volume = useSoundVolume();
 
   return (
     <SoundProvider enabled={!muted} volume={volume}>
-      <SoundEffectListener />
+      {global ? <SoundEffectListener /> : null}
       {children}
     </SoundProvider>
   );
