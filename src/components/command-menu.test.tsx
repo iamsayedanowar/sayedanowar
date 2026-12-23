@@ -5,9 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import type * as UiButton from "@/components/ui/button";
 import type * as UiCommand from "@/components/ui/command";
 
-const mockPlayClick = vi.fn();
-vi.mock("@/hooks/soundcn/use-click-sound", () => ({
-  useClickSound: () => [mockPlayClick],
+const mockPlaySound = vi.fn();
+vi.mock("@/components/ui/sound", () => ({
+  useSoundCue: () => mockPlaySound,
 }));
 
 let capturedHotkeysCallback:
@@ -78,48 +78,53 @@ describe("CommandMenu sound behavior", () => {
     capturedTriggerProps = {};
   });
 
-  it("plays click sound when opening via trigger button", () => {
+  it("plays open sound when opening via trigger button", () => {
     renderToStaticMarkup(<CommandMenu enabledHotkeys />);
     expect(capturedTriggerProps.onClick).toBeDefined();
 
     capturedTriggerProps.onClick?.();
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenLastCalledWith("open");
 
     // Clicking trigger again while open should not play sound again
     capturedTriggerProps.onClick?.();
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
   });
 
-  it("plays click sound when toggling via keyboard shortcut", () => {
+  it("plays open and close sounds when toggling via keyboard shortcut", () => {
     renderToStaticMarkup(<CommandMenu enabledHotkeys />);
     expect(capturedHotkeysCallback).toBeDefined();
 
     // Open via shortcut
     capturedHotkeysCallback?.({ preventDefault: () => {} });
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenLastCalledWith("open");
 
     // Close via shortcut
     capturedHotkeysCallback?.({ preventDefault: () => {} });
-    expect(mockPlayClick).toHaveBeenCalledTimes(2);
+    expect(mockPlaySound).toHaveBeenCalledTimes(2);
+    expect(mockPlaySound).toHaveBeenLastCalledWith("close");
   });
 
-  it("plays click sound when closing via onOpenChange", () => {
+  it("plays close sound when closing via onOpenChange", () => {
     renderToStaticMarkup(<CommandMenu enabledHotkeys />);
     expect(capturedDialogProps.onOpenChange).toBeDefined();
 
     // Open first via trigger
     capturedTriggerProps.onClick?.();
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenLastCalledWith("open");
 
-    mockPlayClick.mockClear();
+    mockPlaySound.mockClear();
 
     // Close via onOpenChange (e.g. Esc or backdrop click)
     capturedDialogProps.onOpenChange?.(false);
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenLastCalledWith("close");
 
     // Redundant onOpenChange(false) when already closed should not play sound
     capturedDialogProps.onOpenChange?.(false);
-    expect(mockPlayClick).toHaveBeenCalledTimes(1);
+    expect(mockPlaySound).toHaveBeenCalledTimes(1);
   });
 
   it("renders shortcuts for navigation menu links", () => {

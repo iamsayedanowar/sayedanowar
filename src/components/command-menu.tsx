@@ -21,7 +21,6 @@ import { useTheme } from "next-themes";
 import { useHotkeys } from "react-hotkeys-hook";
 
 import { META_THEME_COLORS } from "@/config/site";
-import { useClickSound } from "@/hooks/soundcn/use-click-sound";
 import { useMetaColor } from "@/hooks/use-meta-color";
 import { useMutationObserver } from "@/hooks/use-mutation-observer";
 import {
@@ -33,6 +32,7 @@ import {
   CommandList,
   CommandShortcut,
 } from "@/components/ui/command";
+import { useSoundCue } from "@/components/ui/sound";
 import { SOCIAL_ICONS } from "@/features/portfolio/components/social-link-icons";
 import { SOCIAL_LINKS } from "@/features/portfolio/data/social-links";
 
@@ -143,17 +143,17 @@ export function CommandMenu({
   const [selectedCommandKind, setSelectedCommandKind] =
     useState<CommandKind | null>(null);
 
-  const [click] = useClickSound();
+  const playSound = useSoundCue();
 
   const handleOpenChange = useCallback(
     (nextOpen: boolean) => {
       if (openRef.current !== nextOpen) {
         openRef.current = nextOpen;
-        click();
+        playSound(nextOpen ? "open" : "close");
         setOpen(nextOpen);
       }
     },
-    [click],
+    [playSound],
   );
 
   const toggleOpen = useCallback(() => {
@@ -208,6 +208,7 @@ export function CommandMenu({
     <>
       <Button
         data-slot="command-menu-trigger"
+        data-sound="none"
         className="gap-1.5 border-none px-1.5 text-muted-foreground will-change-[scale] select-none"
         variant="ghost"
         size="sm"

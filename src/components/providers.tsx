@@ -6,6 +6,7 @@ import { ThemeProvider, useTheme } from "next-themes";
 
 import ClickSpark from "@/components/ClickSpark";
 import { KeyboardShortcuts } from "@/components/keyboard-shortcuts";
+import { SoundEffects } from "@/components/ui/sound";
 import { Toaster } from "@/components/ui/toast";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -57,9 +58,11 @@ export function Providers({ children }: { children: React.ReactNode }) {
             template: '<div class="bar"></div>',
           }}
         >
-          <ThemeClickSpark>
-            <TooltipProvider>{children}</TooltipProvider>
-          </ThemeClickSpark>
+          <SoundEffects>
+            <ThemeClickSpark>
+              <TooltipProvider>{children}</TooltipProvider>
+            </ThemeClickSpark>
+          </SoundEffects>
 
           <KeyboardShortcuts />
         </ProgressProvider>

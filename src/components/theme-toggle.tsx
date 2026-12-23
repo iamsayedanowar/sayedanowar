@@ -42,6 +42,7 @@ export function ThemeToggle() {
       <TooltipTrigger
         render={
           <Button
+            data-sound="none"
             className="relative touch-manipulation border-none"
             variant="ghost"
             size="icon-sm"
