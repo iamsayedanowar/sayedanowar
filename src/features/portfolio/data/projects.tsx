@@ -28,14 +28,14 @@ export const PROJECTS: Project[] = [
       "Vercel",
     ],
     image: "/project-ss/CloudShift.png",
-    description: `A cloud drive built for images using Appwrite and ImageKit. Accounts get isolated storage, media previews, and URL-based AI edits without duplicating bytes.
+    description: `A cloud drive built for images using Appwrite and ImageKit. Accounts get isolated storage, media previews, and URL-based AI edits without duplicating files.
 - Isolates accounts via Appwrite with 100 MB quotas.
 - Uploads entire directory trees concurrently while keeping every nested path intact.
 - Applies background removal, drop shadows, retouching, and upscaling via URL.
 - Moves or copies selected files across directories.
 - Keeps deleted files and folders recoverable inside a bin for seven days.
 
-[Visit](https://cloud-shift.vercel.app)
+[Visit site](https://cloud-shift.vercel.app)
 `,
     icon: <HardDriveIcon />,
     isExpanded: true,
@@ -70,7 +70,7 @@ export const PROJECTS: Project[] = [
 - Swaps MapLibre GL vector basemaps between light and dark themes.
 - Rates air quality across eight measured atmospheric pollutants.
 
-[Visit](https://mono-weather.pages.dev)
+[Visit site](https://mono-weather.pages.dev)
 `,
     icon: <CloudLightning />,
     isExpanded: false,
@@ -103,7 +103,7 @@ export const PROJECTS: Project[] = [
 - Lets admins reorder chapters and lessons using dnd-kit inside Prisma database transactions.
 - Guards auth and upload routes with Arcjet limits.
 
-[Visit](https://elitementorr.vercel.app)
+[Visit site](https://elitementorr.vercel.app)
 `,
     icon: <CircleFadingPlayIcon />,
     isExpanded: false,
@@ -135,7 +135,7 @@ export const PROJECTS: Project[] = [
 - Renders Prism code blocks and Markdown tables with CSV exports.
 - Exports chats to PDF, Word, or Markdown and reads replies aloud.
 
-[Visit](https://llexaai.vercel.app)
+[Visit site](https://llexaai.vercel.app)
 `,
     icon: <Bot />,
     isExpanded: false,
@@ -167,7 +167,7 @@ export const PROJECTS: Project[] = [
 - Audits passwords via Shannon entropy, breach checks, and crack estimates.
 - Copies secrets formatted as .env, JSON, shell, or SQL via keyboard shortcuts.
 
-[Visit](https://passplex.netlify.app)
+[Visit site](https://passplex.netlify.app)
 `,
     icon: <KeyRound />,
     isExpanded: false,
