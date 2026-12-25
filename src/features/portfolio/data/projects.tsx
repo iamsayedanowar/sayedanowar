@@ -1,13 +1,51 @@
 import type { Project } from "../types/projects";
-import { Bot, CloudLightning, KeyRound } from "lucide-react";
+import {
+  Bot,
+  CircleFadingPlayIcon,
+  CloudLightning,
+  HardDriveIcon,
+  KeyRound,
+} from "lucide-react";
 
 export const PROJECTS: Project[] = [
   {
     id: "01",
+    title: "CloudShift",
+    period: {
+      start: "11.2025",
+      end: "01.2026",
+    },
+    link: "https://github.com/iamsayedanowar/CloudShift",
+    skills: [
+      "Open Source",
+      "React",
+      "Vite",
+      "TypeScript",
+      "Tailwind CSS",
+      "shadcn/ui",
+      "Appwrite",
+      "ImageKit",
+      "Vercel",
+    ],
+    image: "/project-ss/CloudShift.png",
+    description: `A cloud drive built for images using Appwrite and ImageKit. Accounts get isolated storage, media previews, and URL-based AI edits without duplicating bytes.
+- Isolates accounts via Appwrite with 100 MB quotas.
+- Uploads entire directory trees concurrently while keeping every nested path intact.
+- Applies background removal, drop shadows, retouching, and upscaling via URL.
+- Moves or copies selected files across directories.
+- Keeps deleted files and folders recoverable inside a bin for seven days.
+
+[Visit](https://cloud-shift.vercel.app)
+`,
+    icon: <HardDriveIcon />,
+    isExpanded: true,
+  },
+  {
+    id: "02",
     title: "MonoWeather",
     period: {
-      start: "11.2026",
-      end: "11.2026",
+      start: "10.2026",
+      end: "12.2026",
     },
     link: "https://github.com/iamsayedanowar/MonoWeather",
     skills: [
@@ -25,22 +63,88 @@ export const PROJECTS: Project[] = [
       "Cloudflare",
     ],
     image: "/project-ss/MonoWeather.png",
-    description: `Displays real-time weather conditions, 5-day forecasts, air quality metrics, and interactive maps using data from OpenWeatherMap.
-- Current weather conditions and atmospheric overview
-- Interactive map with real-time location tracking
-- Five-day forecast with three-hour intervals
-- Air quality data covering eight major pollutants
+    description: `A monochrome React and TypeScript weather dashboard reading OpenWeatherMap directly in the browser. It combines atmospheric metrics, air quality, interactive maps, and charts.
+- Includes Cmd+K city search, browser geolocation, saved favorites, and persistent unit settings.
+- Calculates Beaufort wind ratings and daylight progress.
+- Plots forecasts across seven metrics with toggleable area charts.
+- Swaps MapLibre GL vector basemaps between light and dark themes.
+- Rates air quality across eight measured atmospheric pollutants.
 
 [Visit](https://mono-weather.pages.dev)
 `,
     icon: <CloudLightning />,
-    isExpanded: true,
+    isExpanded: false,
   },
   {
-    id: "02",
+    id: "03",
+    title: "EliteMentor",
+    period: {
+      start: "06.2025",
+      end: "09.2025",
+    },
+    link: "https://github.com/iamsayedanowar/EliteMentor",
+    skills: [
+      "Open Source",
+      "Next.js",
+      "TypeScript",
+      "shadcn/ui",
+      "Tailwind CSS",
+      "Neon",
+      "Better Auth",
+      "Stripe",
+      "Tigris",
+      "Arcjet",
+    ],
+    image: "/project-ss/EliteMentor.png",
+    description: `A Next.js learning platform backed by PostgreSQL, Prisma, and Stripe. Instructors publish chaptered video courses with Tigris uploads, Tiptap notes, and Arcjet protection.
+- Authenticates users via Better Auth Google OAuth.
+- Activates course enrollments after verified Stripe Checkout webhook events.
+- Uploads thumbnails and 1 GB videos directly to Tigris storage.
+- Lets admins reorder chapters and lessons using dnd-kit inside Prisma database transactions.
+- Guards auth and upload routes with Arcjet limits.
+
+[Visit](https://elitementorr.vercel.app)
+`,
+    icon: <CircleFadingPlayIcon />,
+    isExpanded: false,
+  },
+  {
+    id: "04",
+    title: "LexaAI",
+    period: {
+      start: "01.2025",
+      end: "03.2025",
+    },
+    link: "https://github.com/iamsayedanowar/LexaAI",
+    skills: [
+      "Open Source",
+      "React",
+      "Vite",
+      "JavaScript",
+      "Tailwind CSS",
+      "Motion",
+      "Appwrite",
+      "OpenRouter",
+      "Vercel",
+    ],
+    image: "/project-ss/LexaAI.png",
+    description: `A self-hosted multimodal AI chat app built with React and Appwrite. It proxies 12 free OpenRouter models with automatic fallback and file attachments.
+- Filters 12 free models with automatic 429 fallback.
+- Accepts clipboard or file uploads up to 15 MB across images and code.
+- Cancels active model completions midstream using AbortController.
+- Renders Prism code blocks and Markdown tables with CSV exports.
+- Exports chats to PDF, Word, or Markdown and reads replies aloud.
+
+[Visit](https://llexaai.vercel.app)
+`,
+    icon: <Bot />,
+    isExpanded: false,
+  },
+  {
+    id: "05",
     title: "PassPlex",
     period: {
-      start: "07.2025",
+      start: "11.2026",
       end: "12.2026",
     },
     link: "https://github.com/iamsayedanowar/PassPlex",
@@ -56,46 +160,16 @@ export const PROJECTS: Project[] = [
       "Netlify",
     ],
     image: "/project-ss/PassPlex.png",
-    description: `A cryptographically strong password generator featuring hardware entropy and zero telemetry.
-- Advanced Password Generation and Customization Studio
-- Diceware Passphrase Generator with EFF Wordlist
-- Batch Password Generation with Bulk Export
-- Offline Password Strength and Security Auditor
+    description: `A browser-only credential studio using Web Crypto entropy and rejection sampling to prevent modulo bias. Secrets stay in memory with zero network calls.
+- Generates 4 to 512 character passwords using six presets.
+- Builds 2 to 16 word Diceware passphrases with case controls and custom separators.
+- Exports batches as TXT, CSV, or JSON.
+- Audits passwords via Shannon entropy, breach checks, and crack estimates.
+- Copies secrets formatted as .env, JSON, shell, or SQL via keyboard shortcuts.
 
 [Visit](https://passplex.netlify.app)
 `,
     icon: <KeyRound />,
-    isExpanded: false,
-  },
-  {
-    id: "03",
-    title: "LexaAI",
-    period: {
-      start: "12.2025",
-      end: "11.2026",
-    },
-    link: "https://github.com/iamsayedanowar/LexaAI",
-    skills: [
-      "Open Source",
-      "React",
-      "Vite",
-      "JavaScript",
-      "Tailwind CSS",
-      "Motion",
-      "Appwrite",
-      "OpenRouter",
-      "Vercel",
-    ],
-    image: "/project-ss/LexaAI.png",
-    description: `It offers a modern, fast, and interactive chat experience, with support for multimodal models, free of charge.
-- Multi-File Attachments with Seamless Document Support
-- Speech Synthesis with Natural-Sounding Voice Output
-- Chat Export with Multiple Download Formats
-- Clean, Responsive UI with Interactive Components
-
-[Visit](https://llexaai.vercel.app)
-`,
-    icon: <Bot />,
     isExpanded: false,
   },
 ];
