@@ -1,5 +1,7 @@
 import Image from "next/image";
-import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react";
+import { BoxIcon, LinkIcon } from "lucide-react";
+
+import { cn } from "@/lib/utils";
 import {
   CollapsibleContent,
   CollapsibleTrigger,
@@ -49,19 +51,14 @@ export function ProjectItem({
 
             <dl className="text-sm text-muted-foreground">
               <dt className="sr-only">Period</dt>
-              <dd className="flex items-center gap-0.5">
+              <dd className={cn("flex items-center", isOngoing)}>
                 <span>{start}</span>
                 {!isSinglePeriod && (
                   <>
-                    <span className="font-mono">-</span>
-                    {isOngoing ? (
-                      <InfinityIcon
-                        className="size-4.5 translate-y-[0.5px]"
-                        aria-label="Present"
-                      />
-                    ) : (
-                      <span>{end}</span>
-                    )}
+                    <span className="font-mono whitespace-pre">
+                      {isOngoing ? " - " : " - "}
+                    </span>
+                    {isOngoing ? <span>Present</span> : <span>{end}</span>}
                   </>
                 )}
               </dd>

@@ -12,8 +12,8 @@ export const PROJECTS: Project[] = [
     id: "01",
     title: "CloudShift",
     period: {
-      start: "11.2025",
-      end: "01.2026",
+      start: "Nov 2025",
+      end: "Jan 2026",
     },
     link: "https://github.com/iamsayedanowar/CloudShift",
     skills: [
@@ -44,8 +44,8 @@ export const PROJECTS: Project[] = [
     id: "02",
     title: "MonoWeather",
     period: {
-      start: "10.2026",
-      end: "12.2026",
+      start: "Oct 2026",
+      end: "Dec 2026",
     },
     link: "https://github.com/iamsayedanowar/MonoWeather",
     skills: [
@@ -79,8 +79,8 @@ export const PROJECTS: Project[] = [
     id: "03",
     title: "EliteMentor",
     period: {
-      start: "06.2025",
-      end: "09.2025",
+      start: "Jun 2025",
+      end: "Sep 2025",
     },
     link: "https://github.com/iamsayedanowar/EliteMentor",
     skills: [
@@ -112,8 +112,8 @@ export const PROJECTS: Project[] = [
     id: "04",
     title: "LexaAI",
     period: {
-      start: "01.2025",
-      end: "03.2025",
+      start: "Jan 2025",
+      end: "Mar 2025",
     },
     link: "https://github.com/iamsayedanowar/LexaAI",
     skills: [
@@ -144,8 +144,8 @@ export const PROJECTS: Project[] = [
     id: "05",
     title: "PassPlex",
     period: {
-      start: "11.2026",
-      end: "12.2026",
+      start: "Nov 2026",
+      end: "Dec 2026",
     },
     link: "https://github.com/iamsayedanowar/PassPlex",
     skills: [
