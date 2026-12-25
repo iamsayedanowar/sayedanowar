@@ -9,7 +9,7 @@ const nextConfig: NextConfig = {
   transpilePackages: ["next-mdx-remote"],
   devIndicators: false,
   experimental: {
-    agentUpgrade: "latest",
+    agentUpgrade: false,
   },
   images: {
     qualities: [75, 100],
@@ -17,10 +17,10 @@ const nextConfig: NextConfig = {
   compiler:
     process.env.NODE_ENV === "production"
       ? {
-          removeConsole: {
-            exclude: ["error"],
-          },
-        }
+        removeConsole: {
+          exclude: ["error"],
+        },
+      }
       : undefined,
 };
 
