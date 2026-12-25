@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { BoxIcon, InfinityIcon, LinkIcon } from "lucide-react";
+import { BoxIcon, LinkIcon } from "lucide-react";
 import {
   CollapsibleContent,
   CollapsibleTrigger,
