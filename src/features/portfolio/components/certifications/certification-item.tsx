@@ -27,10 +27,7 @@ export function CertificationItem({
         <dl className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
           <div>
             <dt className="sr-only">Issued by</dt>
-            <dd>
-              <span aria-hidden>@</span>
-              <span className="ml-0.5">{certification.issuer}</span>
-            </dd>
+            <dd>{certification.issuer}</dd>
           </div>
 
           <Separator

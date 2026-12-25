@@ -57,4 +57,20 @@ describe("CertificationItem", () => {
     );
     expect(html).toBeDefined();
   });
+
+  it("renders issuer name without '@' prefix", () => {
+    const cert: Certification = {
+      id: "01",
+      title: "CS50x",
+      issuer: "Harvard University",
+      issueDate: "2025-08-25",
+      credentialURL: "https://example.com",
+    };
+
+    const html = renderToStaticMarkup(
+      <CertificationItem certification={cert} />,
+    );
+    expect(html).toContain("<dd>Harvard University</dd>");
+    expect(html).not.toContain("@");
+  });
 });
