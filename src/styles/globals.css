@@ -463,6 +463,34 @@
     html {
       cursor: var(--cursor-default);
     }
+
+    /* Override browser UA cursor: default on native controls so they inherit
+       the custom cursor instead of falling back to the OS arrow. */
+    :where(
+      button,
+      select,
+      option,
+      optgroup,
+      label,
+      input:where(
+        [type="button"],
+        [type="submit"],
+        [type="reset"],
+        [type="checkbox"],
+        [type="radio"],
+        [type="range"],
+        [type="color"],
+        [type="file"],
+        [type="date"],
+        [type="datetime-local"],
+        [type="month"],
+        [type="time"],
+        [type="week"]
+      )
+    ),
+    ::file-selector-button {
+      cursor: var(--cursor-default);
+    }
   }
 
   body {
@@ -604,11 +632,9 @@
   font-size: var(--typeset-size);
 }
 
-@layer utilities {
+@utility cursor-default {
   @media (hover: hover) and (pointer: fine) and (min-width: 40rem) {
-    .cursor-default {
-      cursor: var(--cursor-default);
-    }
+    cursor: var(--cursor-default);
   }
 }
   .sound-slash {
